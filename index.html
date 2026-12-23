@@ -14,6 +14,7 @@
 /* App Store badge and QR code (this page) */
 .store { display: flex; align-items: center; gap: 16px 20px; flex-wrap: wrap; margin: 18px 0 8px; }
 .store-badge { display: block; height: 48px; width: auto; }
+[aria-labelledby="familycal"] .store-badge { height: 48px; width: auto; border-radius: 0; }
 .store-qr { display: block; width: 96px; height: 96px; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 4px; }
 .store .note { flex-basis: 100%; margin: 0; }
 @media (hover: none) and (pointer: coarse) { .store-qr { display: none; } }
@@ -81,7 +82,7 @@
       <img src="family-calendar-icon.svg" alt="Family Calendar Companion app icon: a calendar page with four colored dots and a check mark">
       <div>
         <h2 id="familycal">Family Calendar Companion</h2>
-        <p><span class="badge">Coming soon to the App Store · Mac and iPhone</span></p>
+        <p><span class="badge" data-regular>Now on the App Store · Mac and iPhone</span><span class="badge offer" data-offer hidden>Free until January 5 · Mac and iPhone</span></p>
         <p>Everyone's calendars, together. It copies events from each person's own calendars into one shared Family calendar, and keeps it up to date.</p>
         <ul class="points">
           <li>You choose what each calendar shares: full details, the title only, or just "Busy."</li>
@@ -90,6 +91,11 @@
           <li>Works with the Calendar app, including Google and other accounts.</li>
           <li>No account, no servers, no subscription.</li>
         </ul>
+        <div class="store">
+          <a href="https://apps.apple.com/us/app/family-calendar-companion/id6820987412"><img class="store-badge" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download Family Calendar Companion on the App Store"></a>
+          <span class="note" data-regular>One purchase covers both Mac and iPhone. No subscription.</span>
+          <span class="note" data-offer hidden>Free until January 5, 2027 (regularly $4.99). Download it before then and it's yours to keep, on both Mac and iPhone.</span>
+        </div>
         <p><a href="family-calendar.html">Overview and videos</a> · <a href="family-calendar-support.html">Help and support</a> · <a href="family-calendar-privacy.html">Privacy policy</a></p>
       </div>
     </section>
@@ -102,5 +108,12 @@
     <span><a href="tromptrail-privacy.html">TrompTrail Privacy</a> · <a href="privacy.html">TrompMiles Privacy</a> · <a href="family-calendar-privacy.html">Family Calendar Privacy</a> · <a href="terms.html">Terms of Use</a></span>
   </div>
 </footer>
+<script>
+/* Launch offer: shows the "Free" wording until January 5, 2027 (Eastern), then the regular wording returns by itself. */
+if (Date.now() < Date.parse("2027-01-05T00:00:00-05:00")) {
+  document.querySelectorAll("[data-offer]").forEach(function (el) { el.hidden = false; });
+  document.querySelectorAll("[data-regular]").forEach(function (el) { el.hidden = true; });
+}
+</script>
 </body>
 </html>

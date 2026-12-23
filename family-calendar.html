@@ -10,6 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>
+/* App Store badge (this page) */
+.store { display: flex; align-items: center; gap: 16px 20px; flex-wrap: wrap; margin: 18px 0 8px; }
+.app .store-badge { display: block; height: 48px; width: auto; border-radius: 0; }
+.store .note { flex-basis: 100%; margin: 0; }
+</style>
 </head>
 <body>
 <header class="top">
@@ -32,8 +38,13 @@
       <img src="family-calendar-icon.svg" alt="Family Calendar Companion app icon: a calendar page with four colored dots and a check mark">
       <div>
         <h1 id="fcc">Family Calendar Companion</h1>
-        <p><span class="badge">Coming soon to the App Store</span></p>
+        <p><span class="badge" data-regular>Now on the App Store · Mac and iPhone</span><span class="badge offer" data-offer hidden>Free until January 5 · Mac and iPhone</span></p>
         <p class="lede">Everyone's calendars, together. Family Calendar Companion copies events from each person's own calendars into one shared Family calendar, and keeps it up to date.</p>
+        <div class="store">
+          <a href="https://apps.apple.com/us/app/family-calendar-companion/id6820987412"><img class="store-badge" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download Family Calendar Companion on the App Store"></a>
+          <span class="note" data-regular>One purchase covers both Mac and iPhone. No subscription.</span>
+          <span class="note" data-offer hidden>Free until January 5, 2027 (regularly $4.99). Download it before then and it's yours to keep, on both Mac and iPhone.</span>
+        </div>
       </div>
     </section>
 
@@ -101,5 +112,12 @@
     <span><a href="tromptrail-privacy.html">TrompTrail Privacy</a> · <a href="privacy.html">TrompMiles Privacy</a> · <a href="family-calendar-privacy.html">Family Calendar Privacy</a> · <a href="terms.html">Terms of Use</a></span>
   </div>
 </footer>
+<script>
+/* Launch offer: shows the "Free" wording until January 5, 2027 (Eastern), then the regular wording returns by itself. */
+if (Date.now() < Date.parse("2027-01-05T00:00:00-05:00")) {
+  document.querySelectorAll("[data-offer]").forEach(function (el) { el.hidden = false; });
+  document.querySelectorAll("[data-regular]").forEach(function (el) { el.hidden = true; });
+}
+</script>
 </body>
 </html>
